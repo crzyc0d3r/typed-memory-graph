@@ -1,4 +1,4 @@
-# typed-memory-graph
+# Typed knowledge graphs for agent memory
 
 A small, fully offline demonstration of **schema-first knowledge-graph memory**
 for agents, contrasted with flat similarity retrieval. The architecture mirrors
@@ -99,21 +99,7 @@ would gate that future hook; nothing in this repo requires it.
 
 ## Pipeline
 
-```mermaid
-flowchart TD
-    M[Conversation messages] --> E[Extractor - schema-constrained,<br/>rule-based stand-in for an LLM]
-    E --> ER[Entity resolution<br/>alias normalization]
-    ER --> FE[Fact extraction into typed edges]
-    FE --> CC{Endpoint types allowed by<br/>SOURCE_TARGET_CONSTRAINTS?}
-    CC -- no --> REJ[Dropped and logged]
-    CC -- yes --> FR[Fact resolution:<br/>contradiction invalidates old edge]
-    FR --> G[(Bi-temporal graph store<br/>valid_from / valid_to / ingested_at)]
-    G --> T[Multi-hop traversal answers<br/>with evidence chains]
-    G --> CT[Rendered context template<br/>typed, temporally annotated facts]
-
-    M -. failing alternative .-> N[Naive chunk search<br/>keyword / similarity overlap]
-    N -. misses the bridge fact .-> X[Endpoints only,<br/>chain cannot be completed]
-```
+![Typed knowledge graphs for agent memory · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
